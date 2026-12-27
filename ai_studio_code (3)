@@ -1,0 +1,2575 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>36.5℃ | 영상 편집 포트폴리오</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <style>
+    :root {
+      --bg: #F7F1E5;            /* 차분한 웜 오트밀 크림 배경 */
+      --bg-soft: #EFE6D6;       /* 자연스러운 샌드 베이지 섹션 배경 */
+      --pastel-yellow: #F4E5BC; /* 부드러운 버터 옐로우 */
+      --pastel-pink: #F5DDD1;   /* 토마토와 어울리는 살구·테라코타 틴트 */
+      --card: #FCF8F0;          /* 눈이 편안한 소프트 아이보리 카드 */
+      --line: #E4D7C5;
+      --text: #2D2421;
+      --text-sub: #695B55;
+      --text-muted: #988880;
+
+      /* 포인트: 자연스럽고 따뜻한 토마토 컬러 */
+      --primary: #CC523D;
+      --primary-hover: #B54330;
+      --primary-soft: #F6DFD5;
+
+      --mint: #E2EFE6;
+      --mint-text: #256E4A;
+      --yellow: #F4E5BC;
+      --yellow-text: #855E14;
+      --danger: #C94242;
+      --danger-soft: #F9E2E2;
+
+      --shadow-sm: 0 4px 14px rgba(110, 76, 56, 0.07);
+      --shadow-md: 0 12px 30px rgba(110, 76, 56, 0.12);
+      --max-w: 1140px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247, 241, 229, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 1.16rem;
+      letter-spacing: -0.02em;
+    }
+    .logo-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--pastel-yellow), var(--pastel-pink));
+      border: 1px solid var(--line);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav a, .nav button.nav-link {
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .nav a:hover, .nav button.nav-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .nav-admin-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .mobile-toggle {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      width: 40px;
+      height: 40px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.2s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFDF9;
+      box-shadow: 0 6px 16px rgba(204, 82, 61, 0.24);
+    }
+    .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+    .btn-soft {
+      background: var(--primary-soft);
+      color: #A83E2B;
+      border-color: #E7C3B4;
+    }
+    .btn-soft:hover { background: #EED0C3; }
+    .btn-outline {
+      background: var(--card);
+      border-color: var(--line);
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+    .btn-sm { padding: 7px 14px; font-size: 0.84rem; }
+
+    /* Sections */
+    section { padding: 72px 0; }
+    .section-soft {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+    .section-kicker {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--pastel-yellow);
+      color: #9E432E;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+      border: 1px solid #E8D5A3;
+    }
+    .section-title {
+      font-size: clamp(1.55rem, 2.8vw, 2.05rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+    }
+    .section-desc {
+      color: var(--text-sub);
+      margin-top: 6px;
+      font-size: 0.98rem;
+    }
+
+    /* Hero */
+    .hero { padding: 56px 0 56px; }
+    .hero-card {
+      background: linear-gradient(135deg, #FAF4E6 0%, #F5E8C8 52%, #F3DDD0 100%);
+      border: 1.5px solid var(--line);
+      border-radius: 32px;
+      padding: 50px 44px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .status-open { background: var(--mint); color: var(--mint-text); }
+    .status-busy { background: var(--yellow); color: var(--yellow-text); }
+    .status-closed { background: var(--danger-soft); color: var(--danger); }
+
+    .hero-title {
+      font-size: clamp(1.95rem, 3.6vw, 2.75rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.24;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+    .hero-desc {
+      color: var(--text-sub);
+      font-size: 1.02rem;
+      margin-bottom: 28px;
+      white-space: pre-line;
+    }
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .hero-mini-box {
+      background: rgba(252, 248, 240, 0.92);
+      border: 1.5px solid var(--line);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .hero-mini-title {
+      font-weight: 800;
+      font-size: 0.96rem;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mini-stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .mini-stat {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .mini-stat strong { display: block; font-size: 1.12rem; color: var(--primary); }
+    .mini-stat span { font-size: 0.8rem; color: var(--text-sub); display: block; line-height: 1.35; margin-top: 2px; }
+    .license-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.81rem;
+      font-weight: 700;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      color: var(--text-sub);
+    }
+    .keyword-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      background: var(--pastel-yellow);
+      border: 1px solid #E5D19C;
+      color: var(--text);
+    }
+    .keyword-tag.pink {
+      background: var(--pastel-pink);
+      border-color: #E7C2B2;
+      color: #A83E2B;
+    }
+
+    /* Contact Chips (Hero & About) */
+    .contact-mini-wrap {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--line);
+    }
+    .contact-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .contact-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.81rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      border: 1px solid #E7C2B2;
+      color: #9E3B29;
+      cursor: pointer;
+      transition: background 0.16s ease, transform 0.16s ease;
+      text-decoration: none;
+    }
+    .contact-chip:hover {
+      background: #EED0C3;
+      transform: translateY(-1px);
+    }
+
+    /* Featured & Portfolio Cards */
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 28px;
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 22px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .tab-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      color: var(--text-sub);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .filter-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFDF9;
+    }
+    .filter-btn.sub.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: #A83E2B;
+    }
+    .sort-select {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .video-card {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+    .video-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: #DC8C7B;
+    }
+    .thumb-wrap {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: var(--pastel-pink);
+      overflow: hidden;
+    }
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .video-card:hover .thumb-wrap img { transform: scale(1.03); }
+    .thumb-badges {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      backdrop-filter: blur(6px);
+    }
+    .badge-long { background: rgba(45, 36, 33, 0.85); color: #FFFDF9; }
+    .badge-short { background: rgba(204, 82, 61, 0.94); color: #FFFDF9; }
+    .badge-cat { background: rgba(252, 248, 240, 0.95); color: var(--text); }
+    .play-chip {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(252, 248, 240, 0.96);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+    }
+    .video-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .video-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+    }
+    .video-style {
+      font-size: 0.88rem;
+      color: var(--text-sub);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Notice */
+    .notice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .notice-item {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .notice-item:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+    .notice-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .notice-cat {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .cat-important { background: var(--primary-soft); color: #A83E2B; }
+    .cat-guide { background: var(--pastel-yellow); color: #855E14; }
+    .cat-holiday { background: #EFE2D3; color: #7C5238; }
+    .cat-event { background: var(--mint); color: var(--mint-text); }
+    .notice-title { font-weight: 700; font-size: 0.98rem; }
+    .notice-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      white-space: nowrap;
+    }
+
+    /* Price */
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    .price-card {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .price-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--line);
+    }
+    .price-card-head h3 { font-size: 1.2rem; font-weight: 800; }
+    .price-tier {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid #EFE4D4;
+    }
+    .price-tier:last-child { border-bottom: none; padding-bottom: 0; }
+    .price-tier strong { display: block; font-size: 0.98rem; margin-bottom: 3px; }
+    .price-tier small { color: var(--text-sub); font-size: 0.86rem; }
+    .price-amount {
+      font-weight: 800;
+      color: #A83E2B;
+      font-size: 0.96rem;
+      white-space: nowrap;
+      background: var(--primary-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .options-box {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 24px;
+      padding: 26px 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .option-chip {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+    .option-chip span { font-weight: 600; }
+    .option-chip strong { color: var(--primary); white-space: nowrap; font-size: 0.88rem; }
+
+    .price-notice-banner {
+      margin-top: 22px;
+      background: linear-gradient(90deg, var(--pastel-yellow), var(--pastel-pink));
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* About & Process */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+    .info-card {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .info-card h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+    .process-step {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 20px;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .step-num {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: #A83E2B;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .process-step h4 { font-size: 0.96rem; font-weight: 800; margin-bottom: 4px; }
+    .process-step p { font-size: 0.83rem; color: var(--text-sub); }
+
+    /* Contact Form */
+    .contact-wrap {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 28px;
+      padding: 36px;
+      box-shadow: var(--shadow-md);
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .req { color: var(--primary); }
+    .input, .textarea, .select {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 14px;
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      font-size: 0.94rem;
+      color: var(--text);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .input:focus, .textarea:focus, .select:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #FFFDF9;
+      box-shadow: 0 0 0 4px rgba(204, 82, 61, 0.14);
+    }
+    .textarea { min-height: 120px; resize: vertical; }
+    .radio-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .radio-pill input { display: none; }
+    .radio-pill span {
+      display: inline-block;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .radio-pill input:checked + span {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFDF9;
+    }
+    .agree-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--text-sub);
+      background: var(--bg);
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+    }
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 40px 0 48px;
+      color: var(--text-sub);
+      font-size: 0.88rem;
+      background: var(--card);
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(45, 32, 26, 0.54);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--card);
+      border-radius: 26px;
+      width: 100%;
+      max-width: 760px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(48, 28, 20, 0.25);
+      position: relative;
+      animation: popIn 0.18s ease;
+    }
+    .modal-sm { max-width: 440px; }
+    .modal-lg { max-width: 980px; }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .modal-title { font-size: 1.2rem; font-weight: 800; }
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .video-player-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #1B1819;
+      margin-bottom: 14px;
+    }
+    .video-player-frame iframe { width: 100%; height: 100%; border: 0; }
+
+    /* Admin Dashboard */
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .admin-panel { display: none; }
+    .admin-panel.active { display: block; }
+    .admin-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .admin-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .admin-row {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .admin-row-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .admin-thumb {
+      width: 72px;
+      height: 42px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: var(--pastel-pink);
+      flex-shrink: 0;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #2D2421;
+      color: #FFFDF9;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 300;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--card);
+      border: 1.5px dashed var(--line);
+      border-radius: 22px;
+      color: var(--text-sub);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-card { grid-template-columns: 1fr; padding: 34px 26px; }
+      .featured-grid, .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+      .price-grid, .about-grid { grid-template-columns: 1fr; }
+      .options-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .nav {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: var(--card);
+        border-bottom: 1px solid var(--line);
+        padding: 14px 20px;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .nav.open { display: flex; }
+      .mobile-toggle { display: grid; place-items: center; }
+      .featured-grid, .portfolio-grid, .options-grid, .form-grid { grid-template-columns: 1fr; }
+      .process-grid { grid-template-columns: 1fr; }
+      .contact-wrap { padding: 24px 18px; }
+      .header-cta { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#home" class="logo">
+        <span class="logo-badge">🍅</span>
+        <span id="siteLogoName">36.5℃</span>
+      </a>
+
+      <nav class="nav" id="mainNav">
+        <a href="#home">HOME</a>
+        <a href="#portfolio">PORTFOLIO</a>
+        <a href="#notice">NOTICE</a>
+        <a href="#price">PRICE</a>
+        <a href="#about">ABOUT</a>
+        <a href="#contact">CONTACT</a>
+        <button type="button" class="nav-link nav-admin-btn" id="openAdminBtn">🔒 ADMIN</button>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contact" class="btn btn-primary btn-sm header-cta">작업 문의하기 💌</a>
+        <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="메뉴 열기">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. HOME (Hero + Featured) -->
+  <section id="home" class="hero">
+    <div class="container">
+      <div class="hero-card">
+        <div>
+          <div id="heroStatusBadge" class="status-pill status-open">● 현재 작업 가능</div>
+          <h1 class="hero-title" id="heroTitle">당신의 마음에 남을 온도</h1>
+          <p class="hero-desc" id="heroDesc">영상의 흐름부터 자막 디테일까지, 크리에이터의 매력에 꼭 맞는
+깔끔하고 센스있는 편집을 제공합니다.</p>
+          <div class="hero-btns">
+            <a href="#portfolio" class="btn btn-primary">포트폴리오 구경하기 🎞️</a>
+            <a href="#contact" class="btn btn-soft">바로 작업 문의하기</a>
+          </div>
+        </div>
+
+        <div class="hero-mini-box">
+          <div class="hero-mini-title">📌 작업실 한눈에 보기</div>
+          <div class="mini-stat-grid">
+            <div class="mini-stat">
+              <strong id="statPortfolioCount">0개</strong>
+              <span>등록된 포트폴리오</span>
+            </div>
+            <div class="mini-stat">
+              <strong id="statTurnaround">평균 2~4일</strong>
+              <span id="statTurnaroundSub">기본 납기 기간 (10분 내외 기준)</span>
+            </div>
+          </div>
+          <div style="font-size:0.84rem; font-weight:700; margin-bottom:8px; color:var(--text-sub);">정품 라이선스 및 사용 툴</div>
+          <div class="license-tags" id="heroLicenseTags"></div>
+
+          <div class="contact-mini-wrap" id="heroContactWrap">
+            <div style="font-size:0.84rem; font-weight:700; margin-bottom:8px; color:var(--text-sub);">연락처 및 SNS</div>
+            <div class="contact-chips" id="heroContactChips"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Works -->
+      <div style="margin-top: 44px;">
+        <div class="section-head" style="margin-bottom: 20px;">
+          <div>
+            <span class="section-kicker">BEST PICKS</span>
+            <h2 class="section-title" style="font-size:1.45rem;">대표 포트폴리오 🌟</h2>
+          </div>
+          <a href="#portfolio" class="btn btn-outline btn-sm">전체 영상 보기 →</a>
+        </div>
+        <div class="featured-grid" id="featuredGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. PORTFOLIO -->
+  <section id="portfolio" class="section-soft">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">PORTFOLIO</span>
+          <h2 class="section-title">작업 포트폴리오</h2>
+          <p class="section-desc">롱폼과 숏폼, 세부 카테고리별로 원하는 스타일의 영상을 편하게 찾아보세요.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-row">
+          <div class="tab-group" id="typeTabs">
+            <button type="button" class="filter-btn active" data-type="ALL">전체 영상</button>
+            <button type="button" class="filter-btn" data-type="LONG">롱폼 (LONG-FORM)</button>
+            <button type="button" class="filter-btn" data-type="SHORT">숏폼 (SHORT-FORM)</button>
+          </div>
+          <select class="sort-select" id="portfolioSort">
+            <option value="featured">대표 작업 우선</option>
+            <option value="latest">최신 등록순</option>
+          </select>
+        </div>
+        <div class="filter-row">
+          <div class="tab-group" id="categoryTabs"></div>
+        </div>
+      </div>
+
+      <div class="portfolio-grid" id="portfolioGrid"></div>
+    </div>
+  </section>
+
+  <!-- 3. NOTICE -->
+  <section id="notice">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">NOTICE</span>
+          <h2 class="section-title">공지사항 및 작업 안내</h2>
+          <p class="section-desc">의뢰 전 필독 사항과 작업 가능 일정을 확인해주세요.</p>
+        </div>
+      </div>
+      <div class="notice-list" id="noticeList"></div>
+    </div>
+  </section>
+
+  <!-- 4. PRICE -->
+  <section id="price" class="section-soft">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">PRICE & OPTIONS</span>
+          <h2 class="section-title">가격 및 옵션 안내</h2>
+          <p class="section-desc">투명한 기준을 바탕으로 합리적인 견적을 안내드립니다.</p>
+        </div>
+      </div>
+
+      <div class="price-grid">
+        <div class="price-card">
+          <div class="price-card-head">
+            <h3>🎬 LONG-FORM EDITING</h3>
+            <span class="pill-tag">롱폼 영상</span>
+          </div>
+          <div id="longPriceList"></div>
+        </div>
+
+        <div class="price-card">
+          <div class="price-card-head">
+            <h3>📱 SHORT-FORM EDITING</h3>
+            <span class="pill-tag">숏폼 영상</span>
+          </div>
+          <div id="shortPriceList"></div>
+        </div>
+      </div>
+
+      <div class="options-box">
+        <h3 style="font-size:1.08rem; font-weight:800;">✨ 추가 옵션 및 작업 기준</h3>
+        <p style="font-size:0.88rem; color:var(--text-sub); margin-top:4px;">
+          원본 길이(30초 이상은 1분으로 측정), 편집점 유무, 합방 인원 등에 따라 금액이 조정될 수 있습니다.
+        </p>
+        <div class="options-grid" id="optionPriceList"></div>
+
+        <div style="margin-top:20px; padding-top:16px; border-top:1px dashed var(--line); font-size:0.88rem; color:var(--text-sub); display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:10px;">
+          <div>✅ <strong>기본 수정:</strong> <span id="priceGuideRevision">납품 후 2회 무료 수정</span></div>
+          <div>⏱️ <strong>평균 작업 기간:</strong> <span id="priceGuideTurnaround">평균 2~4일 (10분 내외 기준)</span></div>
+          <div>💳 <strong>진행 방식:</strong> <span id="priceGuidePayment">견적 확정 후 선입금 진행</span></div>
+          <div>🔄 <strong>환불 규정:</strong> <span id="priceGuideRefund">착수 전 100% / 착수 후 진행률 비례</span></div>
+        </div>
+      </div>
+
+      <div class="price-notice-banner">
+        <div style="font-weight:700; font-size:0.96rem;">
+          💡 정확한 견적은 영상 자료와 작업 내용을 확인한 후 안내드립니다.
+        </div>
+        <a href="#contact" class="btn btn-primary btn-sm">견적 상담 신청하기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">ABOUT & PROCESS</span>
+          <h2 class="section-title">편집자 소개 및 작업 방식</h2>
+          <p class="section-desc">믿고 맡길 수 있는 깔끔한 소통과 꼼꼼한 마감으로 함께합니다.</p>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="info-card">
+          <h3>🧸 편집자 프로필 & 라이선스</h3>
+          <p id="aboutIntroText" style="color:var(--text-sub); font-size:0.95rem; margin-bottom:18px;"></p>
+          <div style="font-size:0.86rem; font-weight:700; margin-bottom:8px;">보유 정품 라이선스 및 프로그램</div>
+          <div class="license-tags" id="aboutLicenseTags"></div>
+          <div id="aboutFixedChannelsWrap" style="margin-top:16px; display:none;">
+            <div style="font-size:0.86rem; font-weight:700; margin-bottom:6px;">주요 활동 및 고정 편집</div>
+            <p id="aboutFixedChannels" style="font-size:0.9rem; color:var(--text-sub);"></p>
+          </div>
+
+          <div class="contact-mini-wrap" id="aboutContactWrap">
+            <div style="font-size:0.86rem; font-weight:700; margin-bottom:8px;">연락처 및 SNS</div>
+            <div class="contact-chips" id="aboutContactChips"></div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h3>🎨 편집 스타일 & 전문 분야</h3>
+          <div style="font-size:0.86rem; font-weight:700; margin-bottom:10px; color:var(--text-sub);">편집 스타일 키워드</div>
+          <div class="license-tags" id="aboutStyleKeywords" style="margin-bottom:20px;"></div>
+
+          <div style="font-size:0.86rem; font-weight:700; margin-bottom:10px; color:var(--text-sub);">전문 분야</div>
+          <div class="license-tags" id="aboutSpecialtyKeywords"></div>
+        </div>
+      </div>
+
+      <div class="process-grid">
+        <div class="process-step">
+          <span class="step-num">STEP 01</span>
+          <h4>문의 접수</h4>
+          <p>작업 분야와 요구사항 확인</p>
+        </div>
+        <div class="process-step">
+          <span class="step-num">STEP 02</span>
+          <h4>상담 및 견적</h4>
+          <p>영상 자료와 작업 범위 확인</p>
+        </div>
+        <div class="process-step">
+          <span class="step-num">STEP 03</span>
+          <h4>작업 진행</h4>
+          <p>편집 및 중간 컨펌</p>
+        </div>
+        <div class="process-step">
+          <span class="step-num">STEP 04</span>
+          <h4>수정 및 검수</h4>
+          <p>피드백 및 수정 반영</p>
+        </div>
+        <div class="process-step">
+          <span class="step-num">STEP 05</span>
+          <h4>최종 납품</h4>
+          <p>완성 고화질 영상 전달</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CONTACT -->
+  <section id="contact" class="section-soft">
+    <div class="container">
+      <div class="section-head" style="justify-content:center; text-align:center;">
+        <div>
+          <span class="section-kicker">PROJECT INQUIRY</span>
+          <h2 class="section-title">작업 문의하기 💌</h2>
+          <p class="section-desc">아래 양식을 작성해주시면 접수 즉시 확인 후 연락드립니다.</p>
+        </div>
+      </div>
+
+      <form class="contact-wrap" id="inquiryForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="inqName">신청자 / 채널명 <span class="req">*</span></label>
+            <input class="input" id="inqName" required placeholder="예) 닉네임 또는 유튜브 채널명" />
+          </div>
+
+          <div class="form-group">
+            <label for="inqContact">연락 수단 (디스코드 ID / 이메일) <span class="req">*</span></label>
+            <input class="input" id="inqContact" required placeholder="예) discord_id 또는 email@example.com" />
+          </div>
+
+          <div class="form-group full">
+            <label for="inqChannelUrl">방송국 / 유튜브 채널 링크 (선택)</label>
+            <input class="input" id="inqChannelUrl" placeholder="https://youtube.com/@channel" />
+          </div>
+
+          <div class="form-group">
+            <label>작업 종류 <span class="req">*</span></label>
+            <div class="radio-pills">
+              <label class="radio-pill"><input type="radio" name="inqType" value="롱폼" checked /><span>롱폼</span></label>
+              <label class="radio-pill"><input type="radio" name="inqType" value="숏폼" /><span>숏폼</span></label>
+              <label class="radio-pill"><input type="radio" name="inqType" value="기타" /><span>기타</span></label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>작업 카테고리 <span class="req">*</span></label>
+            <div class="radio-pills" id="inquiryCategoryRadios"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="inqQty">의뢰 수량</label>
+            <select class="select" id="inqQty">
+              <option value="1개">1개</option>
+              <option value="2~3개">2~3개</option>
+              <option value="4개 이상 / 고정 편집 문의">4개 이상 / 고정 편집 문의</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="inqDeadline">희망 납기일 / 예산</label>
+            <input class="input" id="inqDeadline" placeholder="예) 다음 주 금요일까지 / 협의" />
+          </div>
+
+          <div class="form-group full">
+            <label for="inqDetail">상세 문의 내용 <span class="req">*</span></label>
+            <textarea class="textarea" id="inqDetail" required placeholder="원본 영상 길이, 편집점 유무, 원하시는 레퍼런스나 편집 방향을 자유롭게 적어주세요!"></textarea>
+          </div>
+
+          <div class="form-group full">
+            <label class="agree-box">
+              <input type="checkbox" id="inqAgree" required />
+              <span>문의 상담 및 답변 진행을 위한 연락처 수집·이용에 동의합니다. <span class="req">*</span></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-outline" id="copyInquiryBtn">📋 문의 내용 미리 복사</button>
+          <button type="submit" class="btn btn-primary" id="submitInquiryBtn">작업 문의 접수하기 ✨</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong id="footerSiteName">36.5℃</strong> · Freelance Video Editor Portfolio
+      </div>
+      <div>문의: 홈페이지 문의 폼 · Copyright © 2027 36.5℃ All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- Video Preview Modal -->
+  <div class="modal-backdrop" id="videoModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <span id="vmBadges" style="display:inline-flex; gap:6px; margin-bottom:6px;"></span>
+          <h3 class="modal-title" id="vmTitle">영상 제목</h3>
+        </div>
+        <button type="button" class="modal-close" data-close="videoModal">✕</button>
+      </div>
+      <div class="video-player-frame" id="vmPlayerWrap"></div>
+      <p id="vmStyle" style="color:var(--text-sub); font-size:0.94rem; margin-bottom:16px;"></p>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+        <span style="font-size:0.82rem; color:var(--text-muted);">로컬 파일 환경에서 재생이 제한될 경우 오른쪽 버튼을 눌러주세요.</span>
+        <a id="vmYoutubeLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">▶ YouTube에서 보기</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notice Modal -->
+  <div class="modal-backdrop" id="noticeModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <span id="nmCat" class="notice-cat cat-guide">안내</span>
+          <h3 class="modal-title" id="nmTitle" style="margin-top:8px;">공지 제목</h3>
+        </div>
+        <button type="button" class="modal-close" data-close="noticeModal">✕</button>
+      </div>
+      <div id="nmMeta" style="font-size:0.84rem; color:var(--text-muted); margin-bottom:16px; padding-bottom:12px; border-bottom:1px solid var(--line);"></div>
+      <div id="nmBody" style="white-space:pre-line; font-size:0.96rem; line-height:1.75; color:var(--text);"></div>
+    </div>
+  </div>
+
+  <!-- Inquiry Success Modal -->
+  <div class="modal-backdrop" id="successModal">
+    <div class="modal modal-sm" style="text-align:center;">
+      <div style="font-size:2.4rem; margin-bottom:8px;">🎉</div>
+      <h3 class="modal-title" style="margin-bottom:8px;">문의가 성공적으로 접수되었어요!</h3>
+      <p id="successMsg" style="font-size:0.92rem; color:var(--text-sub); margin-bottom:18px;"></p>
+      <button type="button" class="btn btn-primary" data-close="successModal" style="width:100%;">확인</button>
+    </div>
+  </div>
+
+  <!-- Admin Password Modal -->
+  <div class="modal-backdrop" id="adminAuthModal">
+    <div class="modal modal-sm">
+      <div class="modal-head">
+        <h3 class="modal-title">🔒 관리자 로그인</h3>
+        <button type="button" class="modal-close" data-close="adminAuthModal">✕</button>
+      </div>
+      <form id="adminAuthForm">
+        <p style="font-size:0.9rem; color:var(--text-sub); margin-bottom:14px;">
+          포트폴리오, 소개, 금액 등을 수정하려면 관리자 비밀번호를 입력해주세요.
+        </p>
+        <input type="password" class="input" id="adminPasswordInput" placeholder="비밀번호 입력" autocomplete="off" required />
+        <p id="adminAuthError" style="color:var(--danger); font-size:0.84rem; margin-top:8px; display:none;">
+          비밀번호가 올바르지 않습니다.
+        </p>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px;">
+          <button type="button" class="btn btn-outline btn-sm" data-close="adminAuthModal">취소</button>
+          <button type="submit" class="btn btn-primary btn-sm">로그인</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Modal -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal modal-lg">
+      <div class="modal-head">
+        <div>
+          <h3 class="modal-title">🛠️ 관리자 대시보드 (ADMIN)</h3>
+          <p style="font-size:0.84rem; color:var(--text-sub);">변경 사항은 현재 브라우저에 즉시 저장되어 홈페이지에 반영됩니다.</p>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button type="button" class="btn btn-outline btn-sm" id="adminLogoutBtn">잠금</button>
+          <button type="button" class="modal-close" data-close="adminModal">✕</button>
+        </div>
+      </div>
+
+      <div class="admin-tabs">
+        <button type="button" class="filter-btn active" data-admin-tab="portfolio">🎞️ 포트폴리오 관리</button>
+        <button type="button" class="filter-btn" data-admin-tab="categories">🏷️ 카테고리 관리</button>
+        <button type="button" class="filter-btn" data-admin-tab="notices">📢 공지사항 관리</button>
+        <button type="button" class="filter-btn" data-admin-tab="pricing">💰 금액 & 옵션 관리</button>
+        <button type="button" class="filter-btn" data-admin-tab="inquiries">💌 문의 내역</button>
+        <button type="button" class="filter-btn" data-admin-tab="settings">👤 편집자 소개 & 사이트 설정</button>
+      </div>
+
+      <!-- Tab 1: Portfolio -->
+      <div class="admin-panel active" id="panel-portfolio">
+        <form class="admin-box" id="adminPortfolioForm">
+          <input type="hidden" id="apEditId" />
+          <div style="font-weight:800; margin-bottom:12px;" id="apFormTitle">+ 새 포트폴리오 추가</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>영상 제목 *</label>
+              <input class="input" id="apTitle" required placeholder="예) 텐션 폭발 공포게임 하이라이트" />
+            </div>
+            <div class="form-group">
+              <label>유튜브 URL 또는 영상 ID *</label>
+              <input class="input" id="apYoutube" required placeholder="https://youtu.be/... 또는 11자리 ID" />
+            </div>
+            <div class="form-group">
+              <label>영상 종류 *</label>
+              <select class="select" id="apType">
+                <option value="LONG">롱폼 (LONG-FORM)</option>
+                <option value="SHORT">숏폼 (SHORT-FORM)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>세부 카테고리 *</label>
+              <select class="select" id="apCategory"></select>
+            </div>
+            <div class="form-group full">
+              <label>편집 스타일 / 한 줄 설명</label>
+              <input class="input" id="apStyle" placeholder="예) 자막 연출 + 효과음 + 템포 빠른 컷 편집" />
+            </div>
+            <div class="form-group full" style="flex-direction:row; align-items:center; gap:18px; flex-wrap:wrap;">
+              <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+                <input type="checkbox" id="apFeatured" /> 대표 포트폴리오(메인 노출)
+              </label>
+              <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+                <input type="checkbox" id="apVisible" checked /> 공개 상태
+              </label>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:12px;">
+            <button type="button" class="btn btn-outline btn-sm" id="apResetFormBtn">입력 초기화</button>
+            <button type="submit" class="btn btn-primary btn-sm" id="apSaveBtn">저장하기</button>
+          </div>
+        </form>
+        <div class="admin-list" id="adminPortfolioList"></div>
+      </div>
+
+      <!-- Tab 2: Categories -->
+      <div class="admin-panel" id="panel-categories">
+        <form class="admin-box" id="adminCategoryForm" style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <input class="input" id="newCatInput" placeholder="새 카테고리명 (예: 커버곡, 합방)" style="max-width:280px;" required />
+          <button type="submit" class="btn btn-primary btn-sm">+ 카테고리 추가</button>
+        </form>
+        <div class="admin-list" id="adminCategoryList"></div>
+      </div>
+
+      <!-- Tab 3: Notices -->
+      <div class="admin-panel" id="panel-notices">
+        <form class="admin-box" id="adminNoticeForm">
+          <input type="hidden" id="anEditId" />
+          <div class="form-grid">
+            <div class="form-group">
+              <label>공지 제목 *</label>
+              <input class="input" id="anTitle" required placeholder="공지 제목 입력" />
+            </div>
+            <div class="form-group">
+              <label>분류 *</label>
+              <select class="select" id="anCategory">
+                <option value="필독">필독</option>
+                <option value="작업 안내">작업 안내</option>
+                <option value="휴무">휴무</option>
+                <option value="이벤트">이벤트</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label>본문 내용 *</label>
+              <textarea class="textarea" id="anBody" required placeholder="공지 상세 내용을 입력하세요."></textarea>
+            </div>
+            <div class="form-group full">
+              <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+                <input type="checkbox" id="anPinned" /> 상단 중요 공지로 고정
+              </label>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:10px;">
+            <button type="button" class="btn btn-outline btn-sm" id="anResetBtn">초기화</button>
+            <button type="submit" class="btn btn-primary btn-sm">공지 저장</button>
+          </div>
+        </form>
+        <div class="admin-list" id="adminNoticeList"></div>
+      </div>
+
+      <!-- Tab 4: Pricing -->
+      <div class="admin-panel" id="panel-pricing">
+        <div class="admin-box">
+          <div style="font-weight:800; margin-bottom:10px;">롱폼 / 숏폼 / 추가 옵션 금액 편집</div>
+          <div id="adminPricingFields" style="display:flex; flex-direction:column; gap:10px;"></div>
+
+          <div style="font-weight:800; margin:18px 0 10px;">하단 기본 작업 안내 문구</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>기본 수정 안내</label>
+              <input class="input" id="pgRevision" />
+            </div>
+            <div class="form-group">
+              <label>평균 작업 기간 안내</label>
+              <input class="input" id="pgTurnaround" />
+            </div>
+            <div class="form-group">
+              <label>진행 방식 안내</label>
+              <input class="input" id="pgPayment" />
+            </div>
+            <div class="form-group">
+              <label>환불 규정 안내</label>
+              <input class="input" id="pgRefund" />
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:flex-end; margin-top:16px;">
+            <button type="button" class="btn btn-primary btn-sm" id="savePricingBtn">금액 및 안내 저장하기</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 5: Inquiries -->
+      <div class="admin-panel" id="panel-inquiries">
+        <div class="admin-list" id="adminInquiryList"></div>
+      </div>
+
+      <!-- Tab 6: Editor Profile & Site Settings -->
+      <div class="admin-panel" id="panel-settings">
+        <form class="admin-box" id="adminSettingsForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>홈페이지 이름 (로고)</label>
+              <input class="input" id="setSiteName" />
+            </div>
+            <div class="form-group">
+              <label>현재 작업 가능 상태</label>
+              <select class="select" id="setStatus">
+                <option value="open">🟢 현재 작업 가능</option>
+                <option value="busy">🟡 예약 마감 임박</option>
+                <option value="closed">🔴 현재 작업 마감</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label>대표 문구 (메인 타이틀)</label>
+              <input class="input" id="setHeroTitle" />
+            </div>
+            <div class="form-group full">
+              <label>메인 설명 문구 (줄바꿈 반영)</label>
+              <textarea class="textarea" id="setHeroDesc" style="min-height:76px;"></textarea>
+            </div>
+            <div class="form-group">
+              <label>기본 납기 기간 (메인 카드)</label>
+              <input class="input" id="setTurnaround" />
+            </div>
+            <div class="form-group">
+              <label>납기 기준 설명 (메인 카드)</label>
+              <input class="input" id="setTurnaroundSub" />
+            </div>
+            <div class="form-group full">
+              <label>편집자 프로필 인사말 (ABOUT)</label>
+              <textarea class="textarea" id="setAboutIntro" style="min-height:86px;"></textarea>
+            </div>
+            <div class="form-group full">
+              <label>편집 스타일 키워드 (쉼표로 구분)</label>
+              <input class="input" id="setStyleKeywords" />
+            </div>
+            <div class="form-group full">
+              <label>전문 분야 키워드 (쉼표로 구분)</label>
+              <input class="input" id="setSpecialtyKeywords" />
+            </div>
+            <div class="form-group">
+              <label>보유 라이선스/툴 (쉼표로 구분)</label>
+              <input class="input" id="setLicenses" />
+            </div>
+            <div class="form-group">
+              <label>주요 활동 및 고정 편집 (비워두면 숨김)</label>
+              <input class="input" id="setFixedChannels" placeholder="비워두면 홈페이지에 표시되지 않습니다" />
+            </div>
+            <div class="form-group">
+              <label>디스코드 아이디 (한눈에 보기 / 소개란 노출)</label>
+              <input class="input" id="setContactDiscord" placeholder="예) 365tem" />
+            </div>
+            <div class="form-group">
+              <label>X (구 트위터) 아이디 또는 링크</label>
+              <input class="input" id="setContactX" placeholder="예) 365tem 또는 https://x.com/365tem" />
+            </div>
+            <div class="form-group full">
+              <label>이메일 주소 (한눈에 보기 / 소개란 노출)</label>
+              <input class="input" id="setContactEmail" placeholder="예) dorakku1@gmail.com" />
+            </div>
+            <div class="form-group full">
+              <label>Discord Webhook URL (선택 · 문의 접수 시 자동 알림)</label>
+              <input class="input" id="setWebhook" placeholder="https://discord.com/api/webhooks/..." />
+              <small style="color:var(--text-muted);">
+                ※ 실제 운영 배포 시에는 보안을 위해 Netlify/Vercel 서버리스 함수를 통해 Webhook URL을 숨기는 것을 권장합니다.
+              </small>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:16px;">
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-sm" id="exportJsonBtn">📥 데이터 백업(JSON)</button>
+              <button type="button" class="btn btn-danger btn-sm" id="resetAllDataBtn">기본 샘플로 초기화</button>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">소개 및 설정 저장하기</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">알림</div>
+
+  <script>
+    const STORAGE_KEY = 'ondo_365_portfolio_v2';
+    const ADMIN_PW = '9981';
+
+    const DEFAULT_DATA = {
+      settings: {
+        siteName: '36.5℃',
+        status: 'open',
+        heroTitle: '당신의 마음에 남을 온도',
+        heroDesc: '영상의 흐름부터 자막 디테일까지, 크리에이터의 매력에 꼭 맞는\n깔끔하고 센스있는 편집을 제공합니다.',
+        turnaround: '평균 2~4일',
+        turnaroundSub: '기본 납기 기간 (10분 내외 기준)',
+        aboutIntro: '안녕하세요! 시청자가 끝까지 편안하고 재미있게 몰입할 수 있는 영상을 만드는 편집자 온도 입니다. 빠른 소통과 꼼꼼한 마감으로 채널의 성장을 함께합니다.',
+        styleKeywords: ['#가독성 높은 자막', '#깔끔한 템포 조절', '#상황 맞춤 효과음·BGM', '#귀여운 포인트 연출', '#저작권 안심 소스'],
+        specialtyKeywords: ['#게임 하이라이트', '#저챗·토크 클립', '#브이로그', '#데뷔·티저', '#쇼츠·릴스'],
+        licenses: ['Adobe Creative Cloud', '뮤팟 비즈니스', '산돌 라이프'],
+        fixedChannels: '',
+        contactDiscord: '365tem',
+        contactX: '365tem',
+        contactEmail: 'dorakku1@gmail.com',
+        discordWebhook: ''
+      },
+      categories: ['게임', '저챗', '브이로그', '리뷰', '데뷔', '기타'],
+      portfolios: [
+        {
+          id: 'p1',
+          title: '텐션 200% 공포게임 하이라이트 모음',
+          youtubeId: 'dQw4w9WgXcQ',
+          type: 'LONG',
+          category: '게임',
+          style: '통통 튀는 말풍선 자막 + 효과음 + 속도감 있는 컷 편집',
+          featured: true,
+          visible: true,
+          createdAt: '2027-01-12'
+        },
+        {
+          id: 'p2',
+          title: '시청자 고민상담 레전드 썰 클립',
+          youtubeId: 'M7lc1UVf-VE',
+          type: 'LONG',
+          category: '저챗',
+          style: '가독성 높은 대화형 자막과 귀여운 아이콘 소스 활용',
+          featured: true,
+          visible: true,
+          createdAt: '2027-01-10'
+        },
+        {
+          id: 'p3',
+          title: '30초 만에 웃음 터지는 합방 쇼츠',
+          youtubeId: 'aqz-KE-bpKQ',
+          type: 'SHORT',
+          category: '게임',
+          style: '세로형 집중 자막 + 줌인 모션 그래픽 + 펀치라인 강조',
+          featured: true,
+          visible: true,
+          createdAt: '2027-01-08'
+        },
+        {
+          id: 'p4',
+          title: '주말 일상 카페 투어 감성 브이로그',
+          youtubeId: 'ScMzIvxBSi4',
+          type: 'LONG',
+          category: '브이로그',
+          style: '따뜻한 색감 보정과 잔잔한 자막 배치',
+          featured: false,
+          visible: true,
+          createdAt: '2027-01-05'
+        },
+        {
+          id: 'p5',
+          title: '신규 방송 데뷔 자기소개 티저 쇼츠',
+          youtubeId: 'LXb3EKWsInQ',
+          type: 'SHORT',
+          category: '데뷔',
+          style: '포인트 키네틱 타이포 + 깔끔한 트랜지션',
+          featured: false,
+          visible: true,
+          createdAt: '2027-01-03'
+        }
+      ],
+      notices: [
+        {
+          id: 'n1',
+          category: '필독',
+          title: '[필독] 영상 편집 의뢰 전 확인 사항 및 원본 전달 방법',
+          body: '안녕하세요! 원활한 작업 진행을 위해 의뢰 전 아래 사항을 확인해주세요.\n\n1. 원본 영상은 구글 드라이브 또는 업로드 가능한 링크로 공유 부탁드립니다.\n2. 편집점(타임라인)을 함께 주시면 더욱 빠르고 정확한 작업이 가능합니다.\n3. 상업용 음원 및 폰트 정품 라이선스를 보유하고 있어 저작권 걱정 없이 사용하실 수 있습니다.',
+          pinned: true,
+          date: '2027-01-15',
+          views: 128
+        },
+        {
+          id: 'n2',
+          category: '작업 안내',
+          title: '[안내] 현재 월간 예약 및 고정 편집 문의 안내',
+          body: '현재 롱폼 및 숏폼 단건 의뢰와 함께 월간 고정 편집 자리도 소수 모집 중입니다.\n고정 편집의 경우 일정 우선 배정 및 패키지 할인이 적용되니 문의 양식으로 편하게 연락 주세요!',
+          pinned: false,
+          date: '2027-01-10',
+          views: 74
+        },
+        {
+          id: 'n3',
+          category: '이벤트',
+          title: '[이벤트] 첫 의뢰 크리에이터 숏폼 1건 서비스 안내',
+          body: '롱폼 풀편집 첫 의뢰 시, 하이라이트 구간 숏폼 1편을 함께 제작해드리는 오픈 이벤트를 진행하고 있습니다.',
+          pinned: false,
+          date: '2027-01-04',
+          views: 92
+        }
+      ],
+      pricing: {
+        long: [
+          { name: '기본 컷 편집 (편집점 O)', desc: '편집점 기준 깔끔한 컷 연결 + 기본 BGM', price: '분당 10,000원~' },
+          { name: '자막 및 효과 (편집점 O/X)', desc: '풀자막, 포인트 효과음, 이미지 소스 연출', price: '분당 15,000원~' },
+          { name: '기타 문의', desc: '고밀도 자막 디자인, 인트로, 특수효과 포함', price: '별도 협의' }
+        ],
+        short: [
+          { name: '기본 숏폼 (1분 이내)', desc: '핵심 구간 컷 편집 + 깔끔한 세로 자막', price: '건당 20,000원' },
+          { name: '자막 및 모션', desc: '키네틱 자막, 줌/트랜지션, 효과음 집중 연출', price: '건당 30,000원' },
+          { name: '기타 문의', desc: '고급 모션 그래픽 및 맞춤형 디자인 작업', price: '별도 협의' }
+        ],
+        options: [
+          { name: '4인 이상 합방 / 캠 추가', price: '+30% / 별도' },
+          { name: '원본 분량 3시간 초과', price: '30분당 5,000원' },
+          { name: '포트폴리오 비공개 요청', price: '+100%' },
+          { name: '빠른 마감 (48시간 이내)', price: '별도 문의' },
+          { name: '유튜브 썸네일 제작', price: '건당 15,000원~' },
+          { name: '추가 수정 (기본 2회 이후)', price: '회당 협의' }
+        ],
+        guides: {
+          revision: '납품 후 2회 무료 수정',
+          turnaround: '평균 2~4일 (10분 내외 기준)',
+          payment: '견적 확정 후 선입금 진행',
+          refund: '착수 전 100% / 착수 후 진행률 비례'
+        }
+      },
+      inquiries: []
+    };
+
+    let state = loadState();
+    let activeType = 'ALL';
+    let activeCategory = 'ALL';
+    let isAdminUnlocked = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_DATA);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_DATA),
+          ...parsed,
+          settings: { ...DEFAULT_DATA.settings, ...(parsed.settings || {}) },
+          pricing: {
+            ...DEFAULT_DATA.pricing,
+            ...(parsed.pricing || {}),
+            guides: { ...DEFAULT_DATA.pricing.guides, ...((parsed.pricing && parsed.pricing.guides) || {}) }
+          }
+        };
+      } catch {
+        return structuredClone(DEFAULT_DATA);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function extractYoutubeId(input) {
+      const val = (input || '').trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(val)) return val;
+      const match = val.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([a-zA-Z0-9_-]{11})/);
+      return match ? match[1] : '';
+    }
+
+    function getThumbUrl(ytId) {
+      return `https://img.youtube.com/vi/${encodeURIComponent(ytId)}/hqdefault.jpg`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      modal.classList.remove('open');
+      if (id === 'videoModal') {
+        document.getElementById('vmPlayerWrap').innerHTML = '';
+      }
+    }
+
+    function buildContactChipsHtml(s) {
+      const chips = [];
+      const discord = (s.contactDiscord || '').trim();
+      const xRaw = (s.contactX || '').trim();
+      const email = (s.contactEmail || '').trim();
+
+      if (discord) {
+        chips.push(
+          `<button type="button" class="contact-chip" data-copy-text="${escapeHtml(discord)}" data-copy-label="디스코드 ID">💬 Discord · ${escapeHtml(discord)}</button>`
+        );
+      }
+      if (xRaw) {
+        const isUrl = /^https?:\/\//i.test(xRaw);
+        const handle = xRaw.replace(/^@/, '').replace(/^https?:\/\/(x\.com|twitter\.com)\//i, '').split(/[/?#]/)[0];
+        const xHref = isUrl ? xRaw : `https://x.com/${encodeURIComponent(handle)}`;
+        const xLabel = isUrl ? handle || xRaw : xRaw.replace(/^@/, '');
+        chips.push(
+          `<a class="contact-chip" href="${escapeHtml(xHref)}" target="_blank" rel="noopener noreferrer">𝕏 X(트위터) · ${escapeHtml(xLabel)}</a>`
+        );
+      }
+      if (email) {
+        const safeEmail = email.replace(/["'<>\\\s]/g, '');
+        chips.push(
+          `<a class="contact-chip" href="mailto:${escapeHtml(safeEmail)}">✉️ ${escapeHtml(email)}</a>`
+        );
+      }
+      return chips.join('');
+    }
+
+    function renderSettings() {
+      const s = state.settings;
+      document.title = `${s.siteName} | 영상 편집 포트폴리오`;
+      document.getElementById('siteLogoName').textContent = s.siteName;
+      document.getElementById('footerSiteName').textContent = s.siteName;
+      document.getElementById('heroTitle').textContent = s.heroTitle;
+      document.getElementById('heroDesc').textContent = s.heroDesc;
+      document.getElementById('statTurnaround').textContent = s.turnaround;
+      document.getElementById('statTurnaroundSub').textContent = s.turnaroundSub;
+      document.getElementById('aboutIntroText').textContent = s.aboutIntro;
+      document.getElementById('statPortfolioCount').textContent =
+        state.portfolios.filter(p => p.visible).length + '개';
+
+      const fixedWrap = document.getElementById('aboutFixedChannelsWrap');
+      if ((s.fixedChannels || '').trim()) {
+        fixedWrap.style.display = 'block';
+        document.getElementById('aboutFixedChannels').textContent = s.fixedChannels;
+      } else {
+        fixedWrap.style.display = 'none';
+      }
+
+      const statusEl = document.getElementById('heroStatusBadge');
+      statusEl.className = 'status-pill';
+      if (s.status === 'open') {
+        statusEl.classList.add('status-open');
+        statusEl.textContent = '● 현재 작업 가능';
+      } else if (s.status === 'busy') {
+        statusEl.classList.add('status-busy');
+        statusEl.textContent = '● 예약 마감 임박';
+      } else {
+        statusEl.classList.add('status-closed');
+        statusEl.textContent = '● 현재 작업 마감';
+      }
+
+      const licenseHtml = (s.licenses || [])
+        .map(l => `<span class="pill-tag">✔️ ${escapeHtml(l)}</span>`)
+        .join('');
+      document.getElementById('heroLicenseTags').innerHTML = licenseHtml;
+      document.getElementById('aboutLicenseTags').innerHTML = licenseHtml;
+
+      const contactHtml = buildContactChipsHtml(s);
+      const heroContactWrap = document.getElementById('heroContactWrap');
+      const aboutContactWrap = document.getElementById('aboutContactWrap');
+      if (contactHtml) {
+        heroContactWrap.style.display = 'block';
+        aboutContactWrap.style.display = 'block';
+        document.getElementById('heroContactChips').innerHTML = contactHtml;
+        document.getElementById('aboutContactChips').innerHTML = contactHtml;
+      } else {
+        heroContactWrap.style.display = 'none';
+        aboutContactWrap.style.display = 'none';
+      }
+
+      document.getElementById('aboutStyleKeywords').innerHTML = (s.styleKeywords || [])
+        .map(k => `<span class="keyword-tag">${escapeHtml(k)}</span>`)
+        .join('');
+
+      document.getElementById('aboutSpecialtyKeywords').innerHTML = (s.specialtyKeywords || [])
+        .map(k => `<span class="keyword-tag pink">${escapeHtml(k)}</span>`)
+        .join('');
+    }
+
+    function createVideoCardHtml(item) {
+      const typeLabel = item.type === 'LONG' ? '롱폼' : '숏폼';
+      const typeClass = item.type === 'LONG' ? 'badge-long' : 'badge-short';
+      return `
+        <article class="video-card" data-video-id="${escapeHtml(item.id)}">
+          <div class="thumb-wrap">
+            <img src="${getThumbUrl(item.youtubeId)}" alt="${escapeHtml(item.title)}" loading="lazy" />
+            <div class="thumb-badges">
+              <span class="badge ${typeClass}">${typeLabel}</span>
+              <span class="badge badge-cat">${escapeHtml(item.category)}</span>
+            </div>
+            <div class="play-chip">▶</div>
+          </div>
+          <div class="video-body">
+            <h3 class="video-title">${escapeHtml(item.title)}</h3>
+            <p class="video-style">${escapeHtml(item.style || '맞춤형 영상 편집')}</p>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderPortfolio() {
+      const visible = state.portfolios.filter(p => p.visible);
+
+      const featured = visible.filter(p => p.featured).slice(0, 3);
+      const featuredDisplay = featured.length ? featured : visible.slice(0, 3);
+      document.getElementById('featuredGrid').innerHTML = featuredDisplay.length
+        ? featuredDisplay.map(createVideoCardHtml).join('')
+        : '<div class="empty-state">등록된 대표 포트폴리오가 없습니다.</div>';
+
+      const catTabs = ['ALL', ...state.categories];
+      document.getElementById('categoryTabs').innerHTML = catTabs.map(c => `
+        <button type="button" class="filter-btn sub ${activeCategory === c ? 'active' : ''}" data-cat="${escapeHtml(c)}">
+          ${c === 'ALL' ? '전체 분야' : escapeHtml(c)}
+        </button>
+      `).join('');
+
+      document.getElementById('inquiryCategoryRadios').innerHTML = state.categories.map((c, idx) => `
+        <label class="radio-pill">
+          <input type="radio" name="inqCat" value="${escapeHtml(c)}" ${idx === 0 ? 'checked' : ''} />
+          <span>${escapeHtml(c)}</span>
+        </label>
+      `).join('');
+
+      const sortMode = document.getElementById('portfolioSort').value;
+      let filtered = visible.filter(item => {
+        const matchType = activeType === 'ALL' || item.type === activeType;
+        const matchCat = activeCategory === 'ALL' || item.category === activeCategory;
+        return matchType && matchCat;
+      });
+
+      filtered.sort((a, b) => {
+        if (sortMode === 'featured' && a.featured !== b.featured) {
+          return a.featured ? -1 : 1;
+        }
+        return (b.createdAt || '').localeCompare(a.createdAt || '');
+      });
+
+      document.getElementById('portfolioGrid').innerHTML = filtered.length
+        ? filtered.map(createVideoCardHtml).join('')
+        : '<div class="empty-state">해당 조건에 맞는 영상이 아직 없어요 🐣</div>';
+    }
+
+    function getNoticeClass(cat) {
+      if (cat === '필독') return 'cat-important';
+      if (cat === '휴무') return 'cat-holiday';
+      if (cat === '이벤트') return 'cat-event';
+      return 'cat-guide';
+    }
+
+    function renderNotices() {
+      const sorted = [...state.notices].sort((a, b) => {
+        if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+        return (b.date || '').localeCompare(a.date || '');
+      });
+      document.getElementById('noticeList').innerHTML = sorted.length
+        ? sorted.map(n => `
+          <div class="notice-item" data-notice-id="${escapeHtml(n.id)}">
+            <div class="notice-left">
+              ${n.pinned ? '<span class="pill-tag" style="background:var(--primary-soft); color:var(--primary);">📌 고정</span>' : ''}
+              <span class="notice-cat ${getNoticeClass(n.category)}">${escapeHtml(n.category)}</span>
+              <span class="notice-title">${escapeHtml(n.title)}</span>
+            </div>
+            <div class="notice-meta">
+              <span>${escapeHtml(n.date)}</span>
+              <span>조회 ${n.views || 0}</span>
+            </div>
+          </div>
+        `).join('')
+        : '<div class="empty-state">등록된 공지사항이 없습니다.</div>';
+    }
+
+    function renderPricing() {
+      document.getElementById('longPriceList').innerHTML = state.pricing.long.map(item => `
+        <div class="price-tier">
+          <div>
+            <strong>${escapeHtml(item.name)}</strong>
+            <small>${escapeHtml(item.desc)}</small>
+          </div>
+          <span class="price-amount">${escapeHtml(item.price)}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('shortPriceList').innerHTML = state.pricing.short.map(item => `
+        <div class="price-tier">
+          <div>
+            <strong>${escapeHtml(item.name)}</strong>
+            <small>${escapeHtml(item.desc)}</small>
+          </div>
+          <span class="price-amount">${escapeHtml(item.price)}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('optionPriceList').innerHTML = state.pricing.options.map(opt => `
+        <div class="option-chip">
+          <span>${escapeHtml(opt.name)}</span>
+          <strong>${escapeHtml(opt.price)}</strong>
+        </div>
+      `).join('');
+
+      const g = state.pricing.guides || DEFAULT_DATA.pricing.guides;
+      document.getElementById('priceGuideRevision').textContent = g.revision;
+      document.getElementById('priceGuideTurnaround').textContent = g.turnaround;
+      document.getElementById('priceGuidePayment').textContent = g.payment;
+      document.getElementById('priceGuideRefund').textContent = g.refund;
+    }
+
+    function renderAdminAll() {
+      document.getElementById('apCategory').innerHTML = state.categories
+        .map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`)
+        .join('');
+
+      document.getElementById('adminPortfolioList').innerHTML = state.portfolios.map(p => `
+        <div class="admin-row">
+          <div class="admin-row-left">
+            <img class="admin-thumb" src="${getThumbUrl(p.youtubeId)}" alt="" />
+            <div>
+              <div style="font-weight:700; font-size:0.94rem;">
+                ${p.featured ? '⭐ ' : ''}${escapeHtml(p.title)}
+                ${!p.visible ? '<span class="pill-tag" style="margin-left:6px;">비공개</span>' : ''}
+              </div>
+              <div style="font-size:0.82rem; color:var(--text-sub);">
+                ${p.type === 'LONG' ? '롱폼' : '숏폼'} · ${escapeHtml(p.category)} · ${escapeHtml(p.youtubeId)}
+              </div>
+            </div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="editPortfolio('${escapeHtml(p.id)}')">수정</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deletePortfolio('${escapeHtml(p.id)}')">삭제</button>
+          </div>
+        </div>
+      `).join('') || '<div class="empty-state">등록된 포트폴리오가 없습니다.</div>';
+
+      document.getElementById('adminCategoryList').innerHTML = state.categories.map(c => `
+        <div class="admin-row">
+          <strong style="font-size:0.94rem;">🏷️ ${escapeHtml(c)}</strong>
+          <button type="button" class="btn btn-danger btn-sm" onclick="deleteCategory('${escapeHtml(c)}')">삭제</button>
+        </div>
+      `).join('');
+
+      document.getElementById('adminNoticeList').innerHTML = state.notices.map(n => `
+        <div class="admin-row">
+          <div>
+            <div style="font-weight:700; font-size:0.94rem;">
+              ${n.pinned ? '📌 ' : ''}[${escapeHtml(n.category)}] ${escapeHtml(n.title)}
+            </div>
+            <div style="font-size:0.82rem; color:var(--text-sub);">${escapeHtml(n.date)}</div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="editNotice('${escapeHtml(n.id)}')">수정</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteNotice('${escapeHtml(n.id)}')">삭제</button>
+          </div>
+        </div>
+      `).join('');
+
+      const makePriceGroup = (title, groupKey, items) => `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+          <span style="font-weight:800; font-size:0.92rem;">${title}</span>
+          <button type="button" class="btn btn-soft btn-sm" onclick="addPriceRow('${groupKey}')">+ 항목 추가</button>
+        </div>
+        ${items.map((item, idx) => `
+          <div class="admin-row" style="gap:8px;">
+            <input class="input" style="flex:1; min-width:140px;" data-pk="${groupKey}" data-pi="${idx}" data-pf="name" value="${escapeHtml(item.name)}" placeholder="항목명" />
+            ${groupKey !== 'options' ? `<input class="input" style="flex:1.4; min-width:160px;" data-pk="${groupKey}" data-pi="${idx}" data-pf="desc" value="${escapeHtml(item.desc || '')}" placeholder="설명" />` : ''}
+            <input class="input" style="width:150px;" data-pk="${groupKey}" data-pi="${idx}" data-pf="price" value="${escapeHtml(item.price)}" placeholder="금액" />
+            <button type="button" class="btn btn-danger btn-sm" onclick="deletePriceRow('${groupKey}', ${idx})">삭제</button>
+          </div>
+        `).join('')}
+      `;
+      document.getElementById('adminPricingFields').innerHTML =
+        makePriceGroup('🎬 롱폼 금액', 'long', state.pricing.long) +
+        makePriceGroup('📱 숏폼 금액', 'short', state.pricing.short) +
+        makePriceGroup('✨ 추가 옵션', 'options', state.pricing.options);
+
+      const g = state.pricing.guides || DEFAULT_DATA.pricing.guides;
+      document.getElementById('pgRevision').value = g.revision;
+      document.getElementById('pgTurnaround').value = g.turnaround;
+      document.getElementById('pgPayment').value = g.payment;
+      document.getElementById('pgRefund').value = g.refund;
+
+      document.getElementById('adminInquiryList').innerHTML = state.inquiries.length
+        ? state.inquiries.map(inq => `
+          <div class="admin-row" style="align-items:flex-start;">
+            <div style="flex:1;">
+              <div style="font-weight:800; font-size:0.95rem;">
+                #${escapeHtml(inq.code)} · ${escapeHtml(inq.name)} (${escapeHtml(inq.contact)})
+              </div>
+              <div style="font-size:0.84rem; color:var(--primary); font-weight:700; margin:3px 0;">
+                ${escapeHtml(inq.type)} / ${escapeHtml(inq.category)} · 수량: ${escapeHtml(inq.qty)} · 희망: ${escapeHtml(inq.deadline || '협의')}
+              </div>
+              <div style="font-size:0.88rem; color:var(--text-sub); white-space:pre-line;">${escapeHtml(inq.detail)}</div>
+              <div style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">접수 시각: ${escapeHtml(inq.createdAt)}</div>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <select class="select" style="padding:6px 10px; font-size:0.82rem;" onchange="changeInquiryStatus('${escapeHtml(inq.code)}', this.value)">
+                <option value="신규" ${inq.status === '신규' ? 'selected' : ''}>신규</option>
+                <option value="상담 중" ${inq.status === '상담 중' ? 'selected' : ''}>상담 중</option>
+                <option value="완료" ${inq.status === '완료' ? 'selected' : ''}>완료</option>
+              </select>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteInquiry('${escapeHtml(inq.code)}')">삭제</button>
+            </div>
+          </div>
+        `).join('')
+        : '<div class="empty-state">아직 접수된 문의 내역이 없습니다.</div>';
+
+      document.getElementById('setSiteName').value = state.settings.siteName;
+      document.getElementById('setStatus').value = state.settings.status;
+      document.getElementById('setHeroTitle').value = state.settings.heroTitle;
+      document.getElementById('setHeroDesc').value = state.settings.heroDesc;
+      document.getElementById('setTurnaround').value = state.settings.turnaround;
+      document.getElementById('setTurnaroundSub').value = state.settings.turnaroundSub;
+      document.getElementById('setAboutIntro').value = state.settings.aboutIntro;
+      document.getElementById('setStyleKeywords').value = (state.settings.styleKeywords || []).join(', ');
+      document.getElementById('setSpecialtyKeywords').value = (state.settings.specialtyKeywords || []).join(', ');
+      document.getElementById('setLicenses').value = (state.settings.licenses || []).join(', ');
+      document.getElementById('setFixedChannels').value = state.settings.fixedChannels || '';
+      document.getElementById('setContactDiscord').value = state.settings.contactDiscord || '';
+      document.getElementById('setContactX').value = state.settings.contactX || '';
+      document.getElementById('setContactEmail').value = state.settings.contactEmail || '';
+      document.getElementById('setWebhook').value = state.settings.discordWebhook || '';
+    }
+
+    function renderAll() {
+      renderSettings();
+      renderPortfolio();
+      renderNotices();
+      renderPricing();
+      if (isAdminUnlocked) renderAdminAll();
+    }
+
+    document.addEventListener('click', async (e) => {
+      const copyChip = e.target.closest('[data-copy-text]');
+      if (copyChip) {
+        const txt = copyChip.dataset.copyText;
+        const label = copyChip.dataset.copyLabel || '내용';
+        try {
+          await navigator.clipboard.writeText(txt);
+          showToast(`${label} (${txt})가 복사되었습니다!`);
+        } catch {
+          showToast(`${label}: ${txt}`);
+        }
+        return;
+      }
+
+      const card = e.target.closest('.video-card');
+      if (card) {
+        const item = state.portfolios.find(p => p.id === card.dataset.videoId);
+        if (!item) return;
+        document.getElementById('vmTitle').textContent = item.title;
+        document.getElementById('vmStyle').textContent = item.style || '';
+        document.getElementById('vmBadges').innerHTML = `
+          <span class="badge ${item.type === 'LONG' ? 'badge-long' : 'badge-short'}">${item.type === 'LONG' ? '롱폼' : '숏폼'}</span>
+          <span class="badge badge-cat" style="border:1px solid var(--line);">${escapeHtml(item.category)}</span>
+        `;
+        document.getElementById('vmYoutubeLink').href = `https://www.youtube.com/watch?v=${encodeURIComponent(item.youtubeId)}`;
+        document.getElementById('vmPlayerWrap').innerHTML = `
+          <iframe src="https://www.youtube.com/embed/${encodeURIComponent(item.youtubeId)}" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+        `;
+        openModal('videoModal');
+        return;
+      }
+
+      const noticeEl = e.target.closest('.notice-item');
+      if (noticeEl) {
+        const notice = state.notices.find(n => n.id === noticeEl.dataset.noticeId);
+        if (!notice) return;
+        notice.views = (notice.views || 0) + 1;
+        saveState();
+        const catEl = document.getElementById('nmCat');
+        catEl.textContent = notice.category;
+        catEl.className = `notice-cat ${getNoticeClass(notice.category)}`;
+        document.getElementById('nmTitle').textContent = notice.title;
+        document.getElementById('nmMeta').textContent = `작성일 ${notice.date} · 조회수 ${notice.views}`;
+        document.getElementById('nmBody').textContent = notice.body;
+        openModal('noticeModal');
+        return;
+      }
+
+      const closeTarget = e.target.closest('[data-close]');
+      if (closeTarget) {
+        closeModal(closeTarget.dataset.close);
+      }
+    });
+
+    document.querySelectorAll('.modal-backdrop').forEach(bg => {
+      bg.addEventListener('click', (e) => {
+        if (e.target === bg) closeModal(bg.id);
+      });
+    });
+
+    document.getElementById('typeTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-type]');
+      if (!btn) return;
+      activeType = btn.dataset.type;
+      document.querySelectorAll('#typeTabs .filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderPortfolio();
+    });
+
+    document.getElementById('categoryTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-cat]');
+      if (!btn) return;
+      activeCategory = btn.dataset.cat;
+      renderPortfolio();
+    });
+
+    document.getElementById('portfolioSort').addEventListener('change', renderPortfolio);
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mainNav').classList.toggle('open');
+    });
+    document.querySelectorAll('#mainNav a').forEach(a => {
+      a.addEventListener('click', () => document.getElementById('mainNav').classList.remove('open'));
+    });
+
+    document.getElementById('openAdminBtn').addEventListener('click', () => {
+      document.getElementById('mainNav').classList.remove('open');
+      if (isAdminUnlocked) {
+        renderAdminAll();
+        openModal('adminModal');
+      } else {
+        document.getElementById('adminPasswordInput').value = '';
+        document.getElementById('adminAuthError').style.display = 'none';
+        openModal('adminAuthModal');
+        setTimeout(() => document.getElementById('adminPasswordInput').focus(), 100);
+      }
+    });
+
+    document.getElementById('adminAuthForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const pw = document.getElementById('adminPasswordInput').value.trim();
+      if (pw === ADMIN_PW) {
+        isAdminUnlocked = true;
+        closeModal('adminAuthModal');
+        renderAdminAll();
+        openModal('adminModal');
+        showToast('관리자 모드로 로그인되었습니다.');
+      } else {
+        document.getElementById('adminAuthError').style.display = 'block';
+      }
+    });
+
+    document.getElementById('adminLogoutBtn').addEventListener('click', () => {
+      isAdminUnlocked = false;
+      closeModal('adminModal');
+      showToast('관리자 모드가 잠겼습니다.');
+    });
+
+    document.querySelectorAll('[data-admin-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-admin-tab]').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(`panel-${btn.dataset.adminTab}`).classList.add('active');
+      });
+    });
+
+    function resetPortfolioForm() {
+      document.getElementById('apEditId').value = '';
+      document.getElementById('apFormTitle').textContent = '+ 새 포트폴리오 추가';
+      document.getElementById('adminPortfolioForm').reset();
+      document.getElementById('apVisible').checked = true;
+    }
+    document.getElementById('apResetFormBtn').addEventListener('click', resetPortfolioForm);
+
+    document.getElementById('adminPortfolioForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const ytId = extractYoutubeId(document.getElementById('apYoutube').value);
+      if (!ytId) {
+        alert('올바른 유튜브 URL 또는 11자리 영상 ID를 입력해주세요.');
+        return;
+      }
+      const editId = document.getElementById('apEditId').value;
+      const payload = {
+        id: editId || 'p' + Date.now(),
+        title: document.getElementById('apTitle').value.trim(),
+        youtubeId: ytId,
+        type: document.getElementById('apType').value,
+        category: document.getElementById('apCategory').value,
+        style: document.getElementById('apStyle').value.trim(),
+        featured: document.getElementById('apFeatured').checked,
+        visible: document.getElementById('apVisible').checked,
+        createdAt: new Date().toISOString().slice(0, 10)
+      };
+
+      if (editId) {
+        const idx = state.portfolios.findIndex(p => p.id === editId);
+        if (idx > -1) state.portfolios[idx] = { ...state.portfolios[idx], ...payload };
+      } else {
+        state.portfolios.unshift(payload);
+      }
+      saveState();
+      resetPortfolioForm();
+      showToast('포트폴리오가 저장되었습니다!');
+    });
+
+    window.editPortfolio = (id) => {
+      const item = state.portfolios.find(p => p.id === id);
+      if (!item) return;
+      document.getElementById('apEditId').value = item.id;
+      document.getElementById('apFormTitle').textContent = '✏️ 포트폴리오 수정 중';
+      document.getElementById('apTitle').value = item.title;
+      document.getElementById('apYoutube').value = item.youtubeId;
+      document.getElementById('apType').value = item.type;
+      document.getElementById('apCategory').value = item.category;
+      document.getElementById('apStyle').value = item.style || '';
+      document.getElementById('apFeatured').checked = !!item.featured;
+      document.getElementById('apVisible').checked = !!item.visible;
+    };
+
+    window.deletePortfolio = (id) => {
+      if (!confirm('이 포트폴리오를 삭제할까요?')) return;
+      state.portfolios = state.portfolios.filter(p => p.id !== id);
+      saveState();
+      showToast('포트폴리오가 삭제되었습니다.');
+    };
+
+    document.getElementById('adminCategoryForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('newCatInput').value.trim();
+      if (!name) return;
+      if (state.categories.includes(name)) {
+        alert('이미 존재하는 카테고리입니다.');
+        return;
+      }
+      state.categories.push(name);
+      document.getElementById('newCatInput').value = '';
+      saveState();
+      showToast('카테고리가 추가되었습니다.');
+    });
+
+    window.deleteCategory = (name) => {
+      if (state.categories.length <= 1) {
+        alert('최소 1개의 카테고리는 유지되어야 합니다.');
+        return;
+      }
+      if (!confirm(`'${name}' 카테고리를 삭제할까요?`)) return;
+      state.categories = state.categories.filter(c => c !== name);
+      if (activeCategory === name) activeCategory = 'ALL';
+      saveState();
+      showToast('카테고리가 삭제되었습니다.');
+    };
+
+    function resetNoticeForm() {
+      document.getElementById('anEditId').value = '';
+      document.getElementById('adminNoticeForm').reset();
+    }
+    document.getElementById('anResetBtn').addEventListener('click', resetNoticeForm);
+
+    document.getElementById('adminNoticeForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('anEditId').value;
+      const payload = {
+        id: editId || 'n' + Date.now(),
+        title: document.getElementById('anTitle').value.trim(),
+        category: document.getElementById('anCategory').value,
+        body: document.getElementById('anBody').value.trim(),
+        pinned: document.getElementById('anPinned').checked,
+        date: new Date().toISOString().slice(0, 10),
+        views: 0
+      };
+      if (editId) {
+        const idx = state.notices.findIndex(n => n.id === editId);
+        if (idx > -1) state.notices[idx] = { ...state.notices[idx], ...payload, views: state.notices[idx].views };
+      } else {
+        state.notices.unshift(payload);
+      }
+      saveState();
+      resetNoticeForm();
+      showToast('공지사항이 저장되었습니다.');
+    });
+
+    window.editNotice = (id) => {
+      const n = state.notices.find(x => x.id === id);
+      if (!n) return;
+      document.getElementById('anEditId').value = n.id;
+      document.getElementById('anTitle').value = n.title;
+      document.getElementById('anCategory').value = n.category;
+      document.getElementById('anBody').value = n.body;
+      document.getElementById('anPinned').checked = !!n.pinned;
+    };
+
+    window.deleteNotice = (id) => {
+      if (!confirm('이 공지를 삭제할까요?')) return;
+      state.notices = state.notices.filter(n => n.id !== id);
+      saveState();
+      showToast('공지사항이 삭제되었습니다.');
+    };
+
+    function syncPricingInputsToState() {
+      document.querySelectorAll('#adminPricingFields input').forEach(inp => {
+        const { pk, pi, pf } = inp.dataset;
+        if (state.pricing[pk] && state.pricing[pk][pi]) {
+          state.pricing[pk][pi][pf] = inp.value.trim();
+        }
+      });
+    }
+
+    window.addPriceRow = (groupKey) => {
+      syncPricingInputsToState();
+      if (groupKey === 'options') {
+        state.pricing.options.push({ name: '새 옵션 항목', price: '별도 문의' });
+      } else {
+        state.pricing[groupKey].push({ name: '새 편집 항목', desc: '항목 설명 입력', price: '금액 입력' });
+      }
+      saveState();
+    };
+
+    window.deletePriceRow = (groupKey, idx) => {
+      syncPricingInputsToState();
+      if (state.pricing[groupKey].length <= 1) {
+        alert('최소 1개 이상의 항목은 유지해주세요.');
+        return;
+      }
+      state.pricing[groupKey].splice(idx, 1);
+      saveState();
+    };
+
+    document.getElementById('savePricingBtn').addEventListener('click', () => {
+      syncPricingInputsToState();
+      state.pricing.guides = {
+        revision: document.getElementById('pgRevision').value.trim(),
+        turnaround: document.getElementById('pgTurnaround').value.trim(),
+        payment: document.getElementById('pgPayment').value.trim(),
+        refund: document.getElementById('pgRefund').value.trim()
+      };
+      saveState();
+      showToast('금액 및 안내 문구가 저장되었습니다.');
+    });
+
+    window.changeInquiryStatus = (code, status) => {
+      const item = state.inquiries.find(i => i.code === code);
+      if (item) {
+        item.status = status;
+        saveState();
+        showToast('문의 상태가 변경되었습니다.');
+      }
+    };
+    window.deleteInquiry = (code) => {
+      if (!confirm('해당 문의 내역을 삭제할까요?')) return;
+      state.inquiries = state.inquiries.filter(i => i.code !== code);
+      saveState();
+    };
+
+    document.getElementById('adminSettingsForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.settings.siteName = document.getElementById('setSiteName').value.trim() || '36.5℃';
+      state.settings.status = document.getElementById('setStatus').value;
+      state.settings.heroTitle = document.getElementById('setHeroTitle').value.trim() || '당신의 마음에 남을 온도';
+      state.settings.heroDesc = document.getElementById('setHeroDesc').value.trim();
+      state.settings.turnaround = document.getElementById('setTurnaround').value.trim();
+      state.settings.turnaroundSub = document.getElementById('setTurnaroundSub').value.trim();
+      state.settings.aboutIntro = document.getElementById('setAboutIntro').value.trim();
+      state.settings.styleKeywords = document.getElementById('setStyleKeywords').value
+        .split(',').map(v => v.trim()).filter(Boolean);
+      state.settings.specialtyKeywords = document.getElementById('setSpecialtyKeywords').value
+        .split(',').map(v => v.trim()).filter(Boolean);
+      state.settings.licenses = document.getElementById('setLicenses').value
+        .split(',').map(v => v.trim()).filter(Boolean);
+      state.settings.fixedChannels = document.getElementById('setFixedChannels').value.trim();
+      state.settings.contactDiscord = document.getElementById('setContactDiscord').value.trim();
+      state.settings.contactX = document.getElementById('setContactX').value.trim();
+      state.settings.contactEmail = document.getElementById('setContactEmail').value.trim();
+      state.settings.discordWebhook = document.getElementById('setWebhook').value.trim();
+      saveState();
+      showToast('편집자 소개 및 설정이 저장되었습니다.');
+    });
+
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `365-portfolio-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('resetAllDataBtn').addEventListener('click', () => {
+      if (!confirm('모든 포트폴리오와 설정을 초기 샘플 데이터로 되돌릴까요?')) return;
+      state = structuredClone(DEFAULT_DATA);
+      saveState();
+      showToast('기본 샘플 데이터로 초기화되었습니다.');
+    });
+
+    function getInquiryFormValues() {
+      return {
+        name: document.getElementById('inqName').value.trim(),
+        contact: document.getElementById('inqContact').value.trim(),
+        channelUrl: document.getElementById('inqChannelUrl').value.trim(),
+        type: document.querySelector('input[name="inqType"]:checked')?.value || '롱폼',
+        category: document.querySelector('input[name="inqCat"]:checked')?.value || '기타',
+        qty: document.getElementById('inqQty').value,
+        deadline: document.getElementById('inqDeadline').value.trim() || '협의',
+        detail: document.getElementById('inqDetail').value.trim()
+      };
+    }
+
+    document.getElementById('copyInquiryBtn').addEventListener('click', async () => {
+      const v = getInquiryFormValues();
+      const text = `[영상 편집 작업 문의]\n- 신청자/채널명: ${v.name}\n- 연락처: ${v.contact}\n- 채널 링크: ${v.channelUrl || '없음'}\n- 작업 종류: ${v.type} / ${v.category}\n- 수량: ${v.qty}\n- 희망 납기/예산: ${v.deadline}\n- 상세 내용:\n${v.detail}`;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('문의 내용이 클립보드에 복사되었습니다!');
+      } catch {
+        alert(text);
+      }
+    });
+
+    document.getElementById('inquiryForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submitInquiryBtn');
+      btn.disabled = true;
+
+      const v = getInquiryFormValues();
+      const code = String(2027001 + state.inquiries.length);
+      const now = new Date().toLocaleString('ko-KR');
+
+      const record = {
+        code,
+        ...v,
+        status: '신규',
+        createdAt: now
+      };
+      state.inquiries.unshift(record);
+      saveState();
+
+      const webhook = (state.settings.discordWebhook || '').trim();
+      if (webhook) {
+        try {
+          await fetch(webhook, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              embeds: [{
+                title: `🍅 36.5℃ NEW PROJECT INQUIRY #${code}`,
+                description: '새로운 영상 편집 작업 문의가 접수되었습니다!',
+                color: 13390397,
+                fields: [
+                  { name: '신청자 / 채널명', value: v.name, inline: true },
+                  { name: '연락 수단', value: v.contact, inline: true },
+                  { name: '작업 종류 / 분야', value: `${v.type} · ${v.category}`, inline: true },
+                  { name: '의뢰 수량', value: v.qty, inline: true },
+                  { name: '희망 납기/예산', value: v.deadline, inline: true },
+                  { name: '채널 링크', value: v.channelUrl || '미입력', inline: false },
+                  { name: '상세 내용', value: v.detail.slice(0, 1000), inline: false }
+                ],
+                footer: { text: `접수 시각: ${now}` }
+              }]
+            })
+          });
+        } catch (err) {
+          console.warn('Discord webhook 전송 실패:', err);
+        }
+      }
+
+      document.getElementById('inquiryForm').reset();
+      btn.disabled = false;
+      document.getElementById('successMsg').textContent =
+        `접수 번호 #${code}로 등록되었습니다. 확인 후 남겨주신 연락처(${v.contact})로 빠르게 답변드릴게요!`;
+      openModal('successModal');
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
