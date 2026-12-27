@@ -1,0 +1,7 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# The site is a single static HTML page with no framework or dependencies.
+# Its file has no .html extension, so the build copies it to dist/index.html.
+[build]
+  command = 'mkdir -p dist && cp "ai_studio_code (3)" dist/index.html'
+  publish = "dist"
